@@ -1,0 +1,1217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Khám phá những ngôi sao bóng chuyền hàng đầu và bình chọn vận động viên bạn yêu thích.">
+  <title>Vượt Tầm Lưới — Những ngôi sao bóng chuyền</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0f172a;
+      --navy-2: #17243b;
+      --orange: #f97316;
+      --orange-dark: #e85d04;
+      --cream: #f8f6f1;
+      --white: #ffffff;
+      --muted: #718096;
+      --line: #e8e7e2;
+      --green: #23876a;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .09);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--navy);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible + label {
+      outline: 3px solid rgba(249, 115, 22, .65);
+      outline-offset: 3px;
+    }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--orange-dark);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 2px; content: ""; background: currentColor; }
+
+    /* Thanh điều hướng */
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(15, 23, 42, .08);
+      background: rgba(248, 246, 241, .92);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--white);
+      background: var(--orange);
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      color: #536075;
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--orange-dark); }
+    .nav-links .nav-vote {
+      padding: 10px 17px;
+      border-radius: 999px;
+      color: var(--white);
+      background: var(--navy);
+    }
+    .nav-links .nav-vote:hover { color: var(--white); background: var(--orange-dark); }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--navy);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Banner đầu trang */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 78px;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 87% 14%, rgba(249, 115, 22, .22), transparent 28%),
+        radial-gradient(ellipse at 68% 100%, rgba(47, 76, 116, .42), transparent 44%),
+        var(--navy);
+    }
+    .hero::after {
+      position: absolute;
+      right: -120px;
+      bottom: -315px;
+      width: 710px;
+      height: 710px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.02);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 58px;
+    }
+    .hero-copy { max-width: 650px; }
+    .hero .eyebrow { color: #ff9a54; }
+    .hero h1 {
+      max-width: 700px;
+      margin: 22px 0 18px;
+      font-size: clamp(2.8rem, 6vw, 5.3rem);
+      font-weight: 850;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+    .hero h1 span { color: #ff8a3d; }
+    .hero-copy > p {
+      max-width: 520px;
+      margin: 0;
+      color: #bdc7d7;
+      font-size: 1.08rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--white); background: var(--orange); }
+    .button-primary:hover { background: var(--orange-dark); }
+    .button-quiet { border-color: rgba(255,255,255,.23); color: var(--white); background: transparent; }
+    .button-quiet:hover { border-color: rgba(255,255,255,.55); background: rgba(255,255,255,.07); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 26px; color: #9eabc0; font-size: .78rem; }
+    .hero-note strong { color: var(--white); }
+    .hero-note .dot { width: 7px; height: 7px; border-radius: 50%; background: #4fd1a1; box-shadow: 0 0 0 4px rgba(79,209,161,.15); }
+    .hero-visual { position: relative; min-height: 360px; }
+    .hero-photo {
+      position: absolute;
+      inset: 5px 24px 12px 48px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 44% 44% 24px 24px;
+      background: linear-gradient(145deg, #475569, #1d2b43);
+      transform: rotate(2deg);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; opacity: .8; }
+    .hero-photo::after {
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgba(15,23,42,.65));
+      content: "";
+    }
+    .floating-stat {
+      position: absolute;
+      right: 0;
+      bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 19px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 16px;
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 14px 40px rgba(0,0,0,.2);
+    }
+    .floating-stat .stat-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; color: #ff9a54; background: rgba(249,115,22,.17); }
+    .floating-stat strong { display: block; font-size: 1.2rem; line-height: 1.1; }
+    .floating-stat span { display: block; color: #d3dae5; font-size: .72rem; }
+    .hero-tag {
+      position: absolute;
+      top: 38px;
+      left: 3px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      color: #f8fafc;
+      background: rgba(15,23,42,.66);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+    }
+
+    /* Phần giới thiệu ngắn */
+    .intro-strip { border-bottom: 1px solid var(--line); background: var(--white); }
+    .intro-inner { display: grid; padding: 26px 0; grid-template-columns: repeat(3, 1fr); }
+    .intro-item { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 5px 18px; border-right: 1px solid var(--line); }
+    .intro-item:last-child { border: 0; }
+    .intro-item svg { flex: 0 0 auto; color: var(--orange); }
+    .intro-item strong { display: block; font-size: .9rem; }
+    .intro-item span { display: block; color: var(--muted); font-size: .74rem; }
+
+    /* Danh sách vận động viên */
+    .athletes-section { padding: 92px 0 96px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+    .section-heading h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 850;
+      letter-spacing: -.065em;
+      line-height: 1.05;
+    }
+    .section-heading p { max-width: 510px; margin: 0; color: var(--muted); font-size: .94rem; }
+    .heading-index { color: #9ca3af; font-size: .78rem; font-weight: 750; letter-spacing: .1em; white-space: nowrap; }
+    .athlete-grid { display: grid; align-items: stretch; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .athlete-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 4px 14px rgba(15,23,42,.025);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .athlete-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .athlete-top { display: grid; min-height: 192px; grid-template-columns: 36% 1fr; }
+    .athlete-photo { position: relative; min-height: 192px; overflow: hidden; background: linear-gradient(135deg, #dce5eb, #aebdca); }
+    .athlete-photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; transition: transform .4s ease; }
+    .athlete-card:hover .athlete-photo img { transform: scale(1.05); }
+    .athlete-photo::after { position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(15,23,42,.35)); content: ""; }
+    .athlete-number { position: absolute; z-index: 1; bottom: 33px; left: 14px; color: rgba(255,255,255,.9); font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+    .photo-credit { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; overflow: hidden; padding: 5px 8px; color: #fff; background: rgba(15,23,42,.78); font-size: .58rem; line-height: 1.3; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+    .photo-credit:hover { color: #ffd3b3; }
+    .hero-photo .photo-credit { padding: 8px 12px; font-size: .68rem; }
+    .athlete-main { display: flex; flex-direction: column; justify-content: center; padding: 22px 24px; }
+    .athlete-role { display: flex; align-items: center; gap: 8px; color: var(--orange-dark); font-size: .69rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .athlete-main h3 { margin: 8px 0 3px; font-size: 1.55rem; font-weight: 850; letter-spacing: -.055em; line-height: 1.08; }
+    .athlete-country { color: var(--muted); font-size: .83rem; }
+    .athlete-bio { margin: 8px 0 0; color: #697586; font-size: .75rem; line-height: 1.45; }
+    .athlete-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .stat-pill { padding: 6px 9px; border-radius: 8px; color: #526074; background: #f4f5f6; font-size: .7rem; font-weight: 700; }
+    .card-details { display: grid; padding: 0 24px 24px; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .detail-block { padding-top: 17px; border-top: 1px solid var(--line); }
+    .detail-block.full { grid-column: 1 / -1; }
+    .detail-title { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: .76rem; font-weight: 850; }
+    .detail-title svg { color: var(--orange); }
+    .strengths { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .skill-tag { padding: 4px 8px; border-radius: 6px; color: #17684f; background: #e8f5ef; font-size: .67rem; font-weight: 750; }
+    .weakness-tag { color: #826341; background: #f7f0e5; }
+    .detail-block p, .detail-block li { margin: 0; color: #697586; font-size: .76rem; }
+    .detail-block ul { display: grid; gap: 5px; margin: 0; padding-left: 16px; }
+    .achievement { display: flex; align-items: flex-start; gap: 8px; }
+    .achievement svg { flex: 0 0 auto; margin-top: 2px; color: var(--orange); }
+    .data-note { margin: 18px 0 0; color: #828b99; font-size: .73rem; }
+
+    /* Khu vực bình chọn */
+    .vote-section { position: relative; overflow: hidden; padding: 88px 0 92px; color: var(--white); background: var(--navy); }
+    .vote-section::before {
+      position: absolute;
+      top: -340px;
+      left: -200px;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 60px rgba(255,255,255,.025), 0 0 0 120px rgba(255,255,255,.02);
+      content: "";
+    }
+    .vote-container { position: relative; z-index: 1; }
+    .vote-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .vote-header .eyebrow { color: #ff9a54; }
+    .vote-header h2 { margin: 12px 0 8px; font-size: clamp(2rem, 4vw, 3.15rem); font-weight: 850; letter-spacing: -.065em; line-height: 1.04; }
+    .vote-header p { max-width: 510px; margin: 0; color: #aeb9ca; font-size: .92rem; }
+    .timer-box { min-width: 184px; padding: 14px 18px; border: 1px solid rgba(255,255,255,.15); border-radius: 16px; background: rgba(255,255,255,.055); text-align: center; }
+    .timer-label { display: block; margin-bottom: 3px; color: #aeb9ca; font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .timer-value { font-variant-numeric: tabular-nums; font-size: 1.85rem; font-weight: 850; letter-spacing: .04em; }
+    .vote-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(255px, .7fr); gap: 22px; }
+    .vote-panel, .results-panel { border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); background: rgba(255,255,255,.055); }
+    .vote-panel { padding: 23px; }
+    .vote-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 15px; }
+    .vote-panel-heading h3, .results-panel h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; }
+    .vote-hint { color: #9eabc0; font-size: .72rem; }
+    .vote-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .vote-option { position: relative; }
+    .vote-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .vote-option label {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 12px;
+      color: #e7ebf1;
+      background: rgba(255,255,255,.035);
+      font-size: .81rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .vote-option label:hover { border-color: rgba(249,115,22,.6); }
+    .vote-option input:checked + label { border-color: var(--orange); background: rgba(249,115,22,.13); }
+    .vote-option input:disabled + label { opacity: .56; cursor: not-allowed; }
+    .radio-dot { display: grid; width: 17px; height: 17px; flex: 0 0 auto; place-items: center; border: 1px solid #728096; border-radius: 50%; }
+    .vote-option input:checked + label .radio-dot { border-color: var(--orange); background: var(--orange); box-shadow: inset 0 0 0 4px var(--navy); }
+    .vote-submit { width: 100%; margin-top: 14px; }
+    .vote-submit:disabled { transform: none; opacity: .48; cursor: not-allowed; }
+    .vote-message { min-height: 21px; margin: 11px 0 0; color: #b6c1d1; font-size: .76rem; }
+    .vote-message.is-error { color: #ffb49a; }
+    .vote-message.is-success { color: #7ce0bb; }
+    .results-panel { padding: 23px; }
+    .results-panel h3 { margin-bottom: 3px; }
+    .results-subtitle { margin: 0 0 18px; color: #9eabc0; font-size: .72rem; }
+    .result-row + .result-row { margin-top: 14px; }
+    .result-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: #e4e9f0; font-size: .75rem; font-weight: 700; }
+    .result-meta span:last-child { color: #aeb9ca; font-variant-numeric: tabular-nums; }
+    .progress-track { height: 7px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.1); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f97316, #ffad63); transition: width .45s ease; }
+    .results-footnote { margin: 18px 0 0; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.1); color: #8f9db2; font-size: .68rem; line-height: 1.5; }
+    .closed-message { margin: 16px 0 0; padding: 12px 14px; border: 1px solid rgba(255,154,84,.34); border-radius: 11px; color: #ffba8d; background: rgba(249,115,22,.1); font-size: .82rem; font-weight: 800; }
+    .winner-banner {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      margin-top: 22px;
+      padding: 27px 30px;
+      border: 1px solid rgba(255,178,111,.5);
+      border-radius: var(--radius);
+      color: var(--navy);
+      background: linear-gradient(110deg, #ffd8b7, #fff4e8 55%, #ffc58e);
+      box-shadow: 0 15px 45px rgba(249,115,22,.14);
+    }
+    .winner-banner.is-visible { display: grid; animation: reveal .6s cubic-bezier(.2,.8,.2,1) both; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; }
+    .winner-banner::after { position: absolute; top: -65px; right: 23%; width: 150px; height: 150px; border: 1px solid rgba(232,93,4,.2); border-radius: 50%; content: ""; }
+    .winner-trophy { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 17px; color: var(--white); background: var(--orange); }
+    .winner-label { margin: 0 0 3px; color: #99511f; font-size: .7rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .winner-name { margin: 0; font-size: clamp(1.25rem, 3vw, 1.8rem); font-weight: 900; letter-spacing: -.045em; line-height: 1.15; }
+    .winner-summary { margin: 4px 0 0; color: #6f5c4d; font-size: .78rem; }
+    .winner-votes { z-index: 1; text-align: right; }
+    .winner-votes strong { display: block; font-size: 1.5rem; font-weight: 900; line-height: 1; }
+    .winner-votes span { color: #785f4a; font-size: .7rem; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .site-footer { padding: 23px 0; color: #8e98a8; background: #0b1220; font-size: .72rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .footer-inner a { color: #d6dbe4; text-decoration: none; }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr .8fr; gap: 24px; }
+      .hero-visual { min-height: 320px; }
+      .athlete-top { grid-template-columns: 34% 1fr; }
+      .athlete-main { padding: 18px; }
+      .card-details { padding: 0 18px 20px; gap: 16px; }
+      .vote-layout { grid-template-columns: 1fr; }
+      .results-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+      .results-panel h3, .results-subtitle, .results-footnote { grid-column: 1 / -1; }
+      .result-row + .result-row { margin-top: 0; }
+      .result-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    }
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 70px; }
+      .container { width: min(100% - 34px, 480px); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 17px 17px;
+        border-bottom: 1px solid var(--line);
+        background: var(--cream);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 4px; }
+      .nav-links .nav-vote { margin-top: 5px; padding: 11px 16px; text-align: center; }
+      .hero { padding: 56px 0 45px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero h1 { max-width: 500px; font-size: clamp(2.7rem, 13vw, 4rem); }
+      .hero-copy > p { font-size: .98rem; }
+      .hero-visual { min-height: 240px; margin: 0 7px; }
+      .hero-photo { inset: 0 33px 2px 32px; border-radius: 45% 45% 20px 20px; }
+      .hero-tag { top: 18px; left: -6px; }
+      .floating-stat { right: -4px; bottom: 13px; padding: 11px 13px; }
+      .intro-inner { padding: 16px 0; grid-template-columns: 1fr; }
+      .intro-item { justify-content: flex-start; padding: 11px 4px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .intro-item:last-child { border-bottom: 0; }
+      .athletes-section { padding: 64px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+      .section-heading h2 { font-size: 2.45rem; }
+      .athlete-grid { grid-template-columns: 1fr; gap: 16px; }
+      .athlete-top { min-height: 176px; grid-template-columns: 36% 1fr; }
+      .athlete-photo { min-height: 176px; }
+      .athlete-main h3 { font-size: 1.35rem; }
+      .athlete-stats { gap: 6px; margin-top: 12px; }
+      .stat-pill { padding: 5px 7px; font-size: .66rem; }
+      .card-details { gap: 14px; }
+      .vote-section { padding: 64px 0; }
+      .vote-header { align-items: start; flex-direction: column; }
+      .vote-header h2 { font-size: 2.5rem; }
+      .timer-box { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 11px 15px; text-align: left; }
+      .timer-label { margin: 0; }
+      .timer-value { font-size: 1.5rem; }
+      .vote-panel, .results-panel { padding: 17px; }
+      .vote-options { gap: 7px; }
+      .vote-option label { min-height: 56px; padding: 10px; font-size: .73rem; }
+      .results-panel { display: block; }
+      .result-list { display: grid; grid-template-columns: 1fr; gap: 13px; }
+      .winner-banner { padding: 19px; }
+      .winner-banner.is-visible { grid-template-columns: auto 1fr; gap: 12px; }
+      .winner-votes { grid-column: 2; text-align: left; }
+      .winner-votes strong { display: inline; margin-right: 5px; font-size: 1rem; }
+      .winner-votes span { font-size: .68rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 380px) {
+      .container { width: calc(100% - 26px); }
+      .athlete-top { grid-template-columns: 32% 1fr; }
+      .athlete-main { padding: 14px; }
+      .card-details { padding-inline: 14px; grid-template-columns: 1fr; }
+      .detail-block.full { grid-column: auto; }
+      .vote-options { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Điều hướng chính">
+      <a class="brand" href="#top" aria-label="Vượt Tầm Lưới - về đầu trang">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 6.5c4 1.2 7.3 4.8 8.1 11.6M18.5 5.7c-1.6 3.7-5.2 6.1-12 6.1m13.3 4.5c-3.8-1-6.5-3.8-8-10.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        VƯỢT TẦM LƯỚI
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nav-links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#van-dong-vien">Vận động viên</a>
+        <a class="nav-vote" href="#binh-chon">Bình chọn ngay <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Những người làm nên khác biệt</span>
+          <h1 id="hero-title">Vươn cao hơn.<br><span>Chơi lớn hơn.</span></h1>
+          <p>Từ những cú đập sấm sét đến pha cứu bóng không tưởng — gặp gỡ các ngôi sao đang đưa bóng chuyền lên một tầm cao mới.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#van-dong-vien">Khám phá VĐV <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="#binh-chon">Bình chọn ngay <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="dot" aria-hidden="true"></span><span><strong>14 ngôi sao.</strong> Một lượt bình chọn của bạn.</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Hình ảnh vận động viên bóng chuyền thi đấu">
+          <div class="hero-photo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Earvin_Ngapeth_%28Legavolley_2018%29.jpg" alt="Vận động viên bóng chuyền Earvin Ngapeth" fetchpriority="high">
+            <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Earvin_Ngapeth_(Legavolley_2018).jpg" target="_blank" rel="noopener noreferrer" title="Ảnh: Lega Pallavolo Serie A · CC BY-SA 4.0">Ảnh: Lega Pallavolo Serie A · CC BY-SA 4.0</a>
+          </div>
+          <div class="hero-tag">VOLLEYBALL · MADE OF MORE</div>
+          <div class="floating-stat">
+            <span class="stat-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 14.8 8.7 21 9.6l-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <div><strong>Đẳng cấp thế giới</strong><span>Đam mê không giới hạn</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-strip" id="gioi-thieu" aria-label="Giới thiệu dự án">
+      <div class="container intro-inner">
+        <div class="intro-item">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.4 5 5.5.8-4 3.9.9 5.5-4.8-2.6-4.8 2.6.9-5.5-4-3.9 5.5-.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <div><strong>Tài năng phi thường</strong><span>Những cái tên truyền cảm hứng</span></div>
+        </div>
+        <div class="intro-item">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><strong>Hành trình đáng nhớ</strong><span>Thành tích và dấu ấn trên sân</span></div>
+        </div>
+        <div class="intro-item">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <div><strong>Tiếng nói của bạn</strong><span>Chọn ngôi sao bạn yêu thích nhất</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="athletes-section" id="van-dong-vien" aria-labelledby="athletes-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Hồ sơ ngôi sao</span>
+            <h2 id="athletes-title">Tầm vóc làm nên<br>trận đấu.</h2>
+            <p>Mỗi vận động viên là một phong cách riêng — cùng khám phá thể chất, thế mạnh và những cột mốc nổi bật của họ.</p>
+          </div>
+          <span class="heading-index">01 — 14&nbsp; / &nbsp;ATHLETES</span>
+        </div>
+
+        <div class="athlete-grid" id="athlete-grid">
+          <article class="athlete-card">
+            <div class="athlete-top">
+              <div class="athlete-photo">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/20240701_Wilfredo_Leon.jpg/960px-20240701_Wilfredo_Leon.jpg" alt="Wilfredo León thi đấu bóng chuyền" loading="lazy">
+                <span class="athlete-number">01 / OUTSIDE HITTER</span>
+              </div>
+              <div class="athlete-main">
+                <span class="athlete-role">Chủ công</span>
+                <h3>Wilfredo León</h3>
+                <span class="athlete-country">🇵🇱 Ba Lan · gốc Cuba</span>
+                <div class="athlete-stats">
+                  <span class="stat-pill">Cao 2,01 m</span>
+                  <span class="stat-pill">Bật đà 3,70 m</span>
+                  <span class="stat-pill">Chắn bóng 3,46 m</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Thế mạnh</div>
+                <div class="strengths"><span class="skill-tag">Sức bật</span><span class="skill-tag">Phát bóng uy lực</span></div>
+                <p>Tấn công đa dạng, giao bóng nhảy có lực và tạo áp lực lớn.</p>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 4.9 2.8 18a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Thử thách</div>
+                <div class="strengths"><span class="skill-tag weakness-tag">Phòng thủ bước một</span></div>
+                <p>Có thể bị nhắm giao bóng để kéo khỏi vị trí tấn công.</p>
+              </div>
+              <div class="detail-block full">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Dấu ấn nổi bật</div>
+                <ul><li>Huy chương bạc Olympic Paris 2024 cùng tuyển Ba Lan.</li><li>Vô địch châu Âu 2023; MVP giải vô địch châu Âu 2021.</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="athlete-card">
+            <div class="athlete-top">
+              <div class="athlete-photo">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Y%C5%ABji_Nishida_%28Legavolley_2021%29.png/960px-Y%C5%ABji_Nishida_%28Legavolley_2021%29.png" alt="Yuji Nishida thi đấu bóng chuyền" loading="lazy">
+                <span class="athlete-number">02 / OPPOSITE</span>
+              </div>
+              <div class="athlete-main">
+                <span class="athlete-role">Đối chuyền</span>
+                <h3>Yuji Nishida</h3>
+                <span class="athlete-country">🇯🇵 Nhật Bản</span>
+                <div class="athlete-stats">
+                  <span class="stat-pill">Cao 1,87 m</span>
+                  <span class="stat-pill">Bật đà 3,50 m</span>
+                  <span class="stat-pill">Chắn bóng 3,30 m</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Thế mạnh</div>
+                <div class="strengths"><span class="skill-tag">Bật nhảy</span><span class="skill-tag">Tốc độ</span></div>
+                <p>Di chuyển nhanh, bật cao ấn tượng và giao bóng nhảy mạnh.</p>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 4.9 2.8 18a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Thử thách</div>
+                <div class="strengths"><span class="skill-tag weakness-tag">Thể hình</span><span class="skill-tag weakness-tag">Phòng thủ</span></div>
+                <p>Chiều cao thấp hơn nhiều đối chuyền hàng đầu, cần chọn điểm bật hợp lý.</p>
+              </div>
+              <div class="detail-block full">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Dấu ấn nổi bật</div>
+                <ul><li>Giành huy chương bạc VNL 2024 cùng tuyển Nhật Bản.</li><li>Nổi bật tại Olympic Tokyo 2020; từng là một trong những tay ghi điểm hàng đầu của giải.</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="athlete-card">
+            <div class="athlete-top">
+              <div class="athlete-photo">
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Paola_Egonu.jpg/960px-Paola_Egonu.jpg" alt="Paola Egonu thi đấu bóng chuyền" loading="lazy">
+                <span class="athlete-number">03 / OPPOSITE</span>
+              </div>
+              <div class="athlete-main">
+                <span class="athlete-role">Đối chuyền</span>
+                <h3>Paola Egonu</h3>
+                <span class="athlete-country">🇮🇹 Ý</span>
+                <div class="athlete-stats">
+                  <span class="stat-pill">Cao 1,93 m</span>
+                  <span class="stat-pill">Bật đà 3,44 m</span>
+                  <span class="stat-pill">Chắn bóng 3,22 m</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Thế mạnh</div>
+                <div class="strengths"><span class="skill-tag">Sức mạnh</span><span class="skill-tag">Ghi điểm</span></div>
+                <p>Cú đập uy lực từ nhiều vị trí, bản lĩnh ở những thời điểm quyết định.</p>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 4.9 2.8 18a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Thử thách</div>
+                <div class="strengths"><span class="skill-tag weakness-tag">Nhịp độ</span><span class="skill-tag weakness-tag">Phòng thủ</span></div>
+                <p>Lối chơi thiên công đòi hỏi phối hợp nhịp nhàng để tối ưu hiệu suất.</p>
+              </div>
+              <div class="detail-block full">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Dấu ấn nổi bật</div>
+                <ul><li>Huy chương vàng Olympic Paris 2024 cùng tuyển Ý.</li><li>MVP Giải vô địch thế giới 2022 và MVP VNL 2024.</li></ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="athlete-card">
+            <div class="athlete-top">
+              <div class="athlete-photo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/2025_AVC_CL_VTVLongAn_4_%28Tr%E1%BA%A7n_Th%E1%BB%8B_Thanh_Th%C3%BAy%29.jpg" alt="Trần Thị Thanh Thúy thi đấu bóng chuyền" loading="lazy">
+                <span class="athlete-number">04 / OUTSIDE HITTER</span>
+              </div>
+              <div class="athlete-main">
+                <span class="athlete-role">Chủ công</span>
+                <h3>Trần Thị Thanh Thúy</h3>
+                <span class="athlete-country">🇻🇳 Việt Nam</span>
+                <div class="athlete-stats">
+                  <span class="stat-pill">Cao 1,93 m</span>
+                  <span class="stat-pill">Bật đà ~3,15 m</span>
+                  <span class="stat-pill">Chắn bóng ~3,05 m</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Thế mạnh</div>
+                <div class="strengths"><span class="skill-tag">Tấn công</span><span class="skill-tag">Kinh nghiệm quốc tế</span></div>
+                <p>Sải tay dài, đánh bóng linh hoạt và thi đấu được ở nhiều giải quốc tế.</p>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9v4m0 4h.01M10.3 4.9 2.8 18a2 2 0 0 0 1.7-3h15a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Thử thách</div>
+                <div class="strengths"><span class="skill-tag weakness-tag">Khối lượng thi đấu</span></div>
+                <p>Gánh vác nhiều vai trò tấn công, cần quản lý thể lực qua lịch thi đấu dày.</p>
+              </div>
+              <div class="detail-block full">
+                <div class="detail-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Dấu ấn nổi bật</div>
+                <ul><li>Cùng tuyển Việt Nam giành huy chương bạc SEA Games 2023.</li><li>Vô địch AVC Challenge Cup 2023 và 2024; được bầu chọn MVP năm 2023.</li></ul>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="data-note">* Tầm bật đà và chắn bóng được trích từ hồ sơ công khai, có thể thay đổi theo nguồn. Bấm vào dòng ghi nguồn trên ảnh để xem tác giả và giấy phép Wikimedia Commons.</p>
+      </div>
+    </section>
+
+    <section class="vote-section" id="binh-chon" aria-labelledby="vote-title">
+      <div class="container vote-container">
+        <div class="vote-header">
+          <div>
+            <span class="eyebrow">Lượt của bạn</span>
+            <h2 id="vote-title">Ai là ngôi sao<br>của bạn?</h2>
+            <p>Chọn một vận động viên xứng đáng nhất. Lượt bình chọn mở trong 2 tuần và tự động khép lại khi đồng hồ về 0.</p>
+          </div>
+          <div class="timer-box" role="timer" aria-label="Thời gian bình chọn còn lại">
+            <span class="timer-label" id="timer-label">Thời gian còn lại</span>
+            <span class="timer-value" id="countdown">24:00:00</span>
+          </div>
+        </div>
+
+        <div class="vote-layout">
+          <form class="vote-panel" id="vote-form">
+            <div class="vote-panel-heading">
+              <h3>Chọn vận động viên</h3>
+              <span class="vote-hint">1 phiếu / trình duyệt</span>
+            </div>
+            <div class="vote-options" id="vote-options" role="radiogroup" aria-label="Chọn một vận động viên"></div>
+            <button class="button button-primary vote-submit" id="vote-submit" type="submit">Gửi bình chọn <span aria-hidden="true">→</span></button>
+            <p class="vote-message" id="vote-message" role="status" aria-live="polite"></p>
+            <p class="closed-message" id="closed-message" hidden>Đã hết thời gian bình chọn</p>
+          </form>
+
+          <aside class="results-panel" aria-labelledby="results-title">
+            <h3 id="results-title">Bảng bình chọn</h3>
+            <p class="results-subtitle"><span id="total-votes">0</span> lượt bình chọn · cập nhật trực tiếp trên trình duyệt này</p>
+            <div class="result-list" id="result-list" aria-live="polite"></div>
+            <p class="results-footnote">Phiếu được lưu bằng localStorage trên thiết bị hiện tại. Đây là bản demo frontend; dữ liệu không đồng bộ giữa các thiết bị hay người truy cập.</p>
+          </aside>
+        </div>
+
+        <div class="winner-banner" id="winner-banner" aria-live="polite" aria-atomic="true">
+          <div class="winner-trophy" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <p class="winner-label">🏆 Bảng vinh danh · bình chọn đã khép lại</p>
+            <h3 class="winner-name" id="winner-name">—</h3>
+            <p class="winner-summary" id="winner-summary">Cảm ơn bạn đã bình chọn!</p>
+          </div>
+          <div class="winner-votes"><strong id="winner-count">0 phiếu</strong><span id="winner-percent">0% tổng lượt bình chọn</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Vượt Tầm Lưới · Tôn vinh những người truyền cảm hứng.</span>
+      <a href="#top">Lên đầu trang ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    "use strict";
+
+    // Chỉnh thời gian bình chọn ở đây (tính bằng giây). 14 * 24 * 60 * 60 = 2 tuần.
+    const VOTING_DURATION_SECONDS = 14 * 24 * 60 * 60;
+    const STORAGE_KEYS = {
+      votes: "vuot-tam-luoi-votes-v1",
+      vote: "vuot-tam-luoi-my-vote-v1",
+      deadline: "vuot-tam-luoi-deadline-v3"
+    };
+
+    // Thông tin, ảnh và ghi nguồn tập trung tại đây để hồ sơ và phiếu luôn khớp nhau.
+    const athletes = [
+      {
+        id: "leon", name: "Wilfredo León", position: "Chủ công", role: "OUTSIDE HITTER",
+        country: "🇵🇱 Ba Lan · gốc Cuba", height: "2,01 m", spike: "3,70 m", block: "3,46 m",
+        bio: "Chủ công toàn diện với sức bật và cú phát bóng thuộc hàng nổi bật nhất thế giới.",
+        strengths: ["Sức bật", "Phát bóng uy lực"], strengthText: "Tấn công đa dạng, giao bóng nhảy tạo áp lực lớn.",
+        challenges: ["Bước một"], challengeText: "Đối thủ có thể nhắm giao bóng để kéo anh khỏi vị trí tấn công.",
+        achievements: ["Huy chương bạc Olympic Paris 2024 cùng tuyển Ba Lan.", "Vô địch châu Âu 2023; MVP giải vô địch châu Âu 2021."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/20240701_Wilfredo_Leon.jpg/960px-20240701_Wilfredo_Leon.jpg",
+        photoFile: "20240701 Wilfredo Leon.jpg", credit: "Mlaud", license: "CC BY 4.0"
+      },
+      {
+        id: "nishida", name: "Yuji Nishida", position: "Đối chuyền", role: "OPPOSITE",
+        country: "🇯🇵 Nhật Bản", height: "1,87 m", spike: "3,50 m", block: "3,30 m",
+        bio: "Đối chuyền bùng nổ, nổi tiếng với khả năng bật nhảy và giao bóng nhảy uy lực.",
+        strengths: ["Bật nhảy", "Tốc độ"], strengthText: "Di chuyển nhanh, đổi hướng tấn công linh hoạt.",
+        challenges: ["Tầm với"], challengeText: "Chiều cao thấp hơn nhiều đối chuyền hàng đầu nên cần chọn điểm bật tốt.",
+        achievements: ["Giành huy chương bạc VNL 2024 cùng tuyển Nhật Bản.", "Thi đấu nổi bật tại Olympic Tokyo 2020."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Y%C5%ABji_Nishida_%28Legavolley_2021%29.png/960px-Y%C5%ABji_Nishida_%28Legavolley_2021%29.png",
+        photoFile: "Yūji Nishida (Legavolley 2021).png", credit: "Lega Pallavolo Serie A", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "egonu", name: "Paola Egonu", position: "Đối chuyền", role: "OPPOSITE",
+        country: "🇮🇹 Ý", height: "1,93 m", spike: "3,44 m", block: "3,22 m",
+        bio: "Mũi ghi điểm chủ lực với sức mạnh tấn công lớn và khả năng kết thúc bóng ở nhiều góc.",
+        strengths: ["Sức mạnh", "Ghi điểm"], strengthText: "Tấn công uy lực từ hàng trước lẫn hàng sau.",
+        challenges: ["Nhịp độ", "Phòng thủ"], challengeText: "Lối chơi thiên công đòi hỏi phối hợp nhịp nhàng để tối ưu hiệu suất.",
+        achievements: ["Huy chương vàng Olympic Paris 2024 cùng tuyển Ý.", "MVP Giải vô địch thế giới 2022; vô địch VNL 2024."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Paola_Egonu.jpg/960px-Paola_Egonu.jpg",
+        photoFile: "Paola Egonu.jpg", credit: "Osvaldo Telese", license: "CC0"
+      },
+      {
+        id: "thanh-thuy", name: "Trần Thị Thanh Thúy", position: "Chủ công", role: "OUTSIDE HITTER",
+        country: "🇻🇳 Việt Nam", height: "1,93 m", spike: "~3,15 m", block: "~3,05 m",
+        bio: "Chủ công giàu kinh nghiệm quốc tế, là một trong những gương mặt tiêu biểu của bóng chuyền Việt Nam.",
+        strengths: ["Tấn công", "Kinh nghiệm quốc tế"], strengthText: "Sải tay dài, đánh bóng linh hoạt và thi đấu ở nhiều giải quốc tế.",
+        challenges: ["Khối lượng thi đấu"], challengeText: "Gánh nhiều vai trò tấn công nên cần quản lý thể lực qua lịch thi đấu dày.",
+        achievements: ["Cùng tuyển Việt Nam giành huy chương bạc SEA Games 2023.", "Vô địch AVC Challenge Cup 2023 và 2024; MVP giải năm 2023."],
+        image: "https://upload.wikimedia.org/wikipedia/commons/4/4d/2025_AVC_CL_VTVLongAn_4_%28Tr%E1%BA%A7n_Th%E1%BB%8B_Thanh_Th%C3%BAy%29.jpg",
+        photoFile: "2025 AVC CL VTVLongAn 4 (Trần Thị Thanh Thúy).jpg", credit: "Phil2011.13", license: "CC0"
+      },
+      {
+        id: "ngapeth", name: "Earvin Ngapeth", position: "Chủ công", role: "OUTSIDE HITTER",
+        country: "🇫🇷 Pháp", height: "1,94 m", spike: "3,58 m", block: "3,30 m",
+        bio: "Chủ công giàu kỹ thuật, nổi bật với những pha xử lý sáng tạo và khả năng đọc tình huống.",
+        strengths: ["Sáng tạo", "Kỹ thuật"], strengthText: "Biến hóa hướng đập, bỏ nhỏ khéo léo và giao bóng khó.",
+        challenges: ["Độ ổn định"], challengeText: "Lối chơi mạo hiểm có thể kéo theo lỗi khi nhịp xử lý không trúng thời điểm.",
+        achievements: ["Hai lần vô địch Olympic cùng Pháp: Tokyo 2020 và Paris 2024.", "Vô địch VNL 2022 và 2024."],
+        image: "https://upload.wikimedia.org/wikipedia/commons/2/2e/Earvin_Ngapeth_%28Legavolley_2018%29.jpg",
+        photoFile: "Earvin Ngapeth (Legavolley 2018).jpg", credit: "Lega Pallavolo Serie A", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "anderson", name: "Matt Anderson", position: "Chủ công", role: "OUTSIDE HITTER",
+        country: "🇺🇸 Hoa Kỳ", height: "2,08 m", spike: "3,60 m", block: "3,35 m",
+        bio: "Cầu thủ kỳ cựu có thể chơi chủ công hoặc đối chuyền, đem lại kinh nghiệm và sự ổn định.",
+        strengths: ["Đa năng", "Kinh nghiệm"], strengthText: "Đánh bóng cao tay, xử lý tốt ở các tình huống bóng khó.",
+        challenges: ["Phân phối sức"], challengeText: "Thi đấu nhiều vai trò và giải đấu đòi hỏi duy trì thể lực dài hạn.",
+        achievements: ["Huy chương đồng Olympic Rio 2016 và Paris 2024.", "Vô địch World Cup 2015 cùng tuyển Hoa Kỳ."],
+        image: "https://upload.wikimedia.org/wikipedia/commons/c/c6/Matthew_Anderson_%28Legavolley_2021%29.png",
+        photoFile: "Matthew Anderson (Legavolley 2021).png", credit: "Lega Pallavolo Serie A", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "bruno", name: "Bruno Rezende", position: "Chuyền hai", role: "SETTER",
+        country: "🇧🇷 Brazil", height: "1,90 m", spike: "3,23 m", block: "3,10 m",
+        bio: "Nhạc trưởng nhiều năm của Brazil, điều phối nhịp tấn công và kết nối các mũi ghi điểm.",
+        strengths: ["Phân phối bóng", "Lãnh đạo"], strengthText: "Ra quyết định nhanh, biến hóa nhịp chuyền và phối hợp trung tâm.",
+        challenges: ["Áp lực điều phối"], challengeText: "Vị trí chuyền hai đòi hỏi giữ tỉnh táo và độ chính xác trong mọi vòng xoay.",
+        achievements: ["Huy chương vàng Olympic Rio 2016; huy chương bạc London 2012.", "Vô địch thế giới cùng Brazil các năm 2010 và 2014."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Bruno_Rezende.jpg/960px-Bruno_Rezende.jpg",
+        photoFile: "Bruno Rezende.jpg", credit: "Jorge-11", license: "CC BY 2.0"
+      },
+      {
+        id: "shoji", name: "Erik Shoji", position: "Libero", role: "LIBERO",
+        country: "🇺🇸 Hoa Kỳ", height: "1,84 m", spike: "Không áp dụng", block: "Không áp dụng",
+        bio: "Libero nổi tiếng với khả năng đọc hướng tấn công, đỡ bước một và phòng thủ bền bỉ.",
+        strengths: ["Đỡ bước một", "Phản xạ"], strengthText: "Giữ bóng ổn định, phản ứng nhanh và tổ chức hàng sau.",
+        challenges: ["Phạm vi vị trí"], challengeText: "Theo luật, libero không chắn bóng và không hoàn tất cú đập khi bóng cao hơn mép lưới.",
+        achievements: ["Huy chương đồng Olympic Rio 2016 và Paris 2024.", "Vô địch World League 2014 cùng tuyển Hoa Kỳ."],
+        image: "https://upload.wikimedia.org/wikipedia/commons/b/b3/Erik_Thomas_Shoji_%28Legavolley_2018%29.jpg",
+        photoFile: "Erik Thomas Shoji (Legavolley 2018).jpg", credit: "Lega Pallavolo Serie A", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "giannelli", name: "Simone Giannelli", position: "Chuyền hai", role: "SETTER",
+        country: "🇮🇹 Ý", height: "1,99 m", spike: "3,55 m", block: "3,30 m",
+        bio: "Chuyền hai có thể hình nổi bật, kết hợp khả năng điều phối với sự hiện diện ở hàng chắn.",
+        strengths: ["Tư duy chiến thuật", "Chắn bóng"], strengthText: "Phân phối bóng linh hoạt, chủ động gây áp lực trên lưới.",
+        challenges: ["Độ chính xác"], challengeText: "Cần duy trì nhịp chuyền ổn định trước hàng chắn đối phương biến hóa.",
+        achievements: ["Huy chương vàng Olympic Paris 2024 cùng tuyển Ý.", "Vô địch và được bầu chọn MVP Giải vô địch thế giới 2022."],
+        image: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Simone_Giannelli_%28Legavolley_2022%29.png",
+        photoFile: "Simone Giannelli (Legavolley 2022).png", credit: "Lega Pallavolo Serie A", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "ran", name: "Ran Takahashi", position: "Chủ công", role: "OUTSIDE HITTER",
+        country: "🇯🇵 Nhật Bản", height: "1,88 m", spike: "3,43 m", block: "3,15 m",
+        bio: "Chủ công nhanh nhẹn, kết hợp tấn công linh hoạt với khả năng phòng thủ hàng sau.",
+        strengths: ["Tốc độ", "Phòng thủ"], strengthText: "Di chuyển nhanh, xử lý bóng đa dạng và tham gia tốt ở tuyến sau.",
+        challenges: ["Sức mạnh đối kháng"], challengeText: "Cần lựa chọn góc đánh và thời điểm bật trước các hàng chắn cao.",
+        achievements: ["Huy chương bạc VNL 2024 cùng tuyển Nhật Bản.", "Cùng Nhật Bản giành huy chương đồng VNL 2023."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ran_Takahashi_%28Legavolley_2021%29.jpg/960px-Ran_Takahashi_%28Legavolley_2021%29.jpg",
+        photoFile: "Ran Takahashi (Legavolley 2021).jpg", credit: "Lega Pallavolo Serie A", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "zhu-ting", name: "Zhu Ting", position: "Chủ công", role: "OUTSIDE HITTER",
+        country: "🇨🇳 Trung Quốc", height: "1,98 m", spike: "3,27 m", block: "3,00 m",
+        bio: "Một trong những chủ công hàng đầu của Trung Quốc, nổi bật bởi tầm với và hiệu suất ghi điểm.",
+        strengths: ["Tầm với", "Tấn công"], strengthText: "Đánh bóng cao trên chắn, kiểm soát tốt các hướng tấn công.",
+        challenges: ["Thể trạng"], challengeText: "Duy trì sức khỏe và nhịp thi đấu là yếu tố quan trọng sau các giai đoạn hồi phục.",
+        achievements: ["Huy chương vàng Olympic Rio 2016; MVP giải đấu.", "Vô địch và MVP World Cup 2019 cùng tuyển Trung Quốc."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Zhu_Ting_5_Vak%C4%B1fbank_SK_TWVL_20180426.jpg/960px-Zhu_Ting_5_Vak%C4%B1fbank_SK_TWVL_20180426.jpg",
+        photoFile: "Zhu Ting 5 Vakıfbank SK TWVL 20180426.jpg", credit: "Sakhalinio", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "gabi", name: "Gabi Guimarães", position: "Chủ công", role: "OUTSIDE HITTER",
+        country: "🇧🇷 Brazil", height: "1,80 m", spike: "3,05 m", block: "2,90 m",
+        bio: "Đội trưởng và chủ công giàu năng lượng, đóng góp cả ở khâu ghi điểm lẫn đỡ bước một.",
+        strengths: ["Toàn diện", "Phòng thủ"], strengthText: "Kết hợp đỡ bước một chắc chắn, phòng thủ và tấn công đa dạng.",
+        challenges: ["Khối lượng thi đấu"], challengeText: "Đảm nhiệm nhiều pha bóng ở cả hai tuyến nên cần quản lý thể lực.",
+        achievements: ["Huy chương bạc Olympic Tokyo 2020 và huy chương đồng Paris 2024.", "Nhiều mùa giải là trụ cột của tuyển Brazil tại các giải quốc tế."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2022-09-17_Deutschland_gegen_Brasilien_%28Volleyball-Freundschaftsspiel_der_Frauen%29_by_Sandro_Halank%E2%80%93080.jpg/960px-2022-09-17_Deutschland_gegen_Brasilien_%28Volleyball-Freundschaftsspiel_der_Frauen%29_by_Sandro_Halank%E2%80%93080.jpg",
+        photoFile: "2022-09-17 Deutschland gegen Brasilien (Volleyball-Freundschaftsspiel der Frauen) by Sandro Halank–080.jpg", credit: "Sandro Halank", license: "CC BY-SA 4.0"
+      },
+      {
+        id: "boskovic", name: "Tijana Bošković", position: "Đối chuyền", role: "OPPOSITE",
+        country: "🇷🇸 Serbia", height: "1,94 m", spike: "3,25 m", block: "3,00 m",
+        bio: "Đối chuyền chủ lực của Serbia với những cú đánh mạnh và khả năng ghi điểm ổn định.",
+        strengths: ["Sức mạnh", "Bản lĩnh"], strengthText: "Tấn công uy lực, giữ hiệu suất cao trong những trận đấu lớn.",
+        challenges: ["Phụ thuộc nhịp chuyền"], challengeText: "Cần sự ổn định từ khâu chuyền một để phát huy tối đa tầm đánh.",
+        achievements: ["Vô địch thế giới 2018 và 2022; MVP cả hai giải.", "Huy chương bạc Olympic Rio 2016 và huy chương đồng Tokyo 2020."],
+        image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Tijana_Bo%C5%A1kovi%C4%87_19_Vak%C4%B1fBank_SK_WV_TWVL_20260416_%2810%29_%28cropped%29.jpg/960px-Tijana_Bo%C5%A1kovi%C4%87_19_Vak%C4%B1fBank_SK_WV_TWVL_20260416_%2810%29_%28cropped%29.jpg",
+        photoFile: "Tijana Bošković 19 VakıfBank SK WV TWVL 20260416 (10) (cropped).jpg", credit: "Zafer", license: "CC BY 4.0"
+      },
+      {
+        id: "maja", name: "Maja Ognjenović", position: "Chuyền hai", role: "SETTER",
+        country: "🇷🇸 Serbia", height: "1,83 m", spike: "3,00 m", block: "2,90 m",
+        bio: "Chuyền hai kỳ cựu của Serbia, nổi bật với nhịp chuyền tinh tế và kinh nghiệm thi đấu quốc tế.",
+        strengths: ["Phân phối bóng", "Kinh nghiệm"], strengthText: "Đọc hàng chắn tốt, tạo nhịp tấn công và phối hợp đa dạng.",
+        challenges: ["Di chuyển phòng thủ"], challengeText: "Đòi hỏi di chuyển liên tục để vừa tổ chức tấn công vừa hỗ trợ chắn bóng.",
+        achievements: ["Huy chương bạc Olympic Rio 2016 và huy chương đồng Tokyo 2020.", "Vô địch châu Âu cùng Serbia các năm 2011, 2017 và 2019."],
+        image: "https://upload.wikimedia.org/wikipedia/commons/6/69/Maja_Ognjenovic_in_2018_FIVB_WCC.jpg",
+        photoFile: "Maja Ognjenovic in 2018 FIVB WCC.jpg", credit: "SUpawit", license: "CC BY-SA 4.0"
+      }
+    ];
+
+    const athleteGrid = document.querySelector("#athlete-grid");
+    const voteForm = document.querySelector("#vote-form");
+    const optionsContainer = document.querySelector("#vote-options");
+    const submitButton = document.querySelector("#vote-submit");
+    const message = document.querySelector("#vote-message");
+    const countdown = document.querySelector("#countdown");
+    const timerLabel = document.querySelector("#timer-label");
+    const closedMessage = document.querySelector("#closed-message");
+    const resultList = document.querySelector("#result-list");
+    const totalVotesElement = document.querySelector("#total-votes");
+    const winnerBanner = document.querySelector("#winner-banner");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+    let timerInterval = null;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function renderAthleteCards() {
+      athleteGrid.innerHTML = athletes.map((athlete, index) => {
+        const sourcePage = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(athlete.photoFile)}`;
+        const strengths = athlete.strengths.map((item) => `<span class="skill-tag">${escapeHtml(item)}</span>`).join("");
+        const challenges = athlete.challenges.map((item) => `<span class="skill-tag weakness-tag">${escapeHtml(item)}</span>`).join("");
+        const achievements = athlete.achievements.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+
+        return `
+          <article class="athlete-card">
+            <div class="athlete-top">
+              <div class="athlete-photo">
+                <img src="${escapeHtml(athlete.image)}" alt="Ảnh thi đấu của ${escapeHtml(athlete.name)}" loading="lazy" decoding="async">
+                <span class="athlete-number">${String(index + 1).padStart(2, "0")} / ${escapeHtml(athlete.role)}</span>
+                <a class="photo-credit" href="${escapeHtml(sourcePage)}" target="_blank" rel="noopener noreferrer" title="Ảnh: ${escapeHtml(athlete.credit)} · ${escapeHtml(athlete.license)}">Ảnh: ${escapeHtml(athlete.credit)} · ${escapeHtml(athlete.license)}</a>
+              </div>
+              <div class="athlete-main">
+                <span class="athlete-role">${escapeHtml(athlete.position)}</span>
+                <h3>${escapeHtml(athlete.name)}</h3>
+                <span class="athlete-country">${escapeHtml(athlete.country)}</span>
+                <p class="athlete-bio">${escapeHtml(athlete.bio)}</p>
+                <div class="athlete-stats">
+                  <span class="stat-pill">Cao ${escapeHtml(athlete.height)}</span>
+                  <span class="stat-pill">Bật đà ${escapeHtml(athlete.spike)}</span>
+                  <span class="stat-pill">Chắn bóng ${escapeHtml(athlete.block)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-details">
+              <div class="detail-block">
+                <div class="detail-title">✓ Thế mạnh</div>
+                <div class="strengths">${strengths}</div>
+                <p>${escapeHtml(athlete.strengthText)}</p>
+              </div>
+              <div class="detail-block">
+                <div class="detail-title">↗ Điểm cần lưu ý</div>
+                <div class="strengths">${challenges}</div>
+                <p>${escapeHtml(athlete.challengeText)}</p>
+              </div>
+              <div class="detail-block full">
+                <div class="detail-title">🏆 Thành tích nổi bật</div>
+                <ul>${achievements}</ul>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function readStorage(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value === null ? fallback : JSON.parse(value);
+      } catch (error) {
+        console.error("Không thể đọc dữ liệu bình chọn từ localStorage:", error);
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.error("Không thể lưu dữ liệu bình chọn vào localStorage:", error);
+        return false;
+      }
+    }
+
+    function getVoteCounts() {
+      const stored = readStorage(STORAGE_KEYS.votes, {});
+      const saved = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+      return Object.fromEntries(athletes.map(({ id }) => {
+        const count = Number(saved[id]);
+        return [id, Number.isFinite(count) && count > 0 ? Math.floor(count) : 0];
+      }));
+    }
+
+    function getDeadline() {
+      let deadline = Number(readStorage(STORAGE_KEYS.deadline, 0));
+      if (!Number.isFinite(deadline) || deadline <= 0) {
+        deadline = Date.now() + VOTING_DURATION_SECONDS * 1000;
+        writeStorage(STORAGE_KEYS.deadline, deadline);
+      }
+      return deadline;
+    }
+
+    const deadline = getDeadline();
+
+    function renderVoteOptions() {
+      optionsContainer.replaceChildren();
+      athletes.forEach(({ id, name }) => {
+        const option = document.createElement("div");
+        option.className = "vote-option";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "athlete";
+        input.id = `vote-${id}`;
+        input.value = id;
+        const label = document.createElement("label");
+        label.htmlFor = input.id;
+        label.append(document.createTextNode(name));
+        const indicator = document.createElement("span");
+        indicator.className = "radio-dot";
+        indicator.setAttribute("aria-hidden", "true");
+        label.append(indicator);
+        option.append(input, label);
+        optionsContainer.append(option);
+      });
+    }
+
+    function renderResults() {
+      const counts = getVoteCounts();
+      const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+      totalVotesElement.textContent = String(total);
+      resultList.replaceChildren();
+
+      athletes.forEach(({ id, name }) => {
+        const count = counts[id];
+        const percent = total === 0 ? 0 : (count / total) * 100;
+        const row = document.createElement("div");
+        row.className = "result-row";
+        const meta = document.createElement("div");
+        meta.className = "result-meta";
+        const nameElement = document.createElement("span");
+        nameElement.textContent = name;
+        const amountElement = document.createElement("span");
+        amountElement.textContent = `${count} phiếu · ${percent.toFixed(1)}%`;
+        const track = document.createElement("div");
+        track.className = "progress-track";
+        track.setAttribute("role", "progressbar");
+        track.setAttribute("aria-label", `Tỷ lệ bình chọn cho ${name}`);
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", percent.toFixed(1));
+        const fill = document.createElement("div");
+        fill.className = "progress-fill";
+        fill.style.width = `${percent}%`;
+        track.append(fill);
+        meta.append(nameElement, amountElement);
+        row.append(meta, track);
+        resultList.append(row);
+      });
+
+      if (Date.now() >= deadline) renderWinner(counts, total);
+    }
+
+    function renderWinner(counts, total) {
+      const highestCount = Math.max(...athletes.map(({ id }) => counts[id]));
+      const leaders = athletes.filter(({ id }) => counts[id] === highestCount);
+      const winnerName = document.querySelector("#winner-name");
+      const winnerSummary = document.querySelector("#winner-summary");
+      const winnerCount = document.querySelector("#winner-count");
+      const winnerPercent = document.querySelector("#winner-percent");
+
+      if (total === 0) {
+        winnerName.textContent = "Chưa có lượt bình chọn";
+        winnerSummary.textContent = "Hãy quay lại khi lượt bình chọn tiếp theo mở.";
+        winnerCount.textContent = "0 phiếu";
+        winnerPercent.textContent = "0% tổng lượt bình chọn";
+      } else {
+        winnerName.textContent = leaders.map(({ name }) => name).join(" · ");
+        winnerSummary.textContent = leaders.length > 1 ? "Các vận động viên đồng hạng nhất!" : "Vận động viên được yêu thích nhất!";
+        winnerCount.textContent = `${highestCount} phiếu`;
+        winnerPercent.textContent = `${((highestCount / total) * 100).toFixed(1)}% tổng lượt bình chọn`;
+      }
+      winnerBanner.classList.add("is-visible");
+    }
+
+    function setVotingClosed() {
+      countdown.textContent = "00:00:00";
+      timerLabel.textContent = "Bình chọn đã đóng";
+      submitButton.disabled = true;
+      optionsContainer.querySelectorAll("input").forEach((input) => { input.disabled = true; });
+      closedMessage.hidden = false;
+      renderResults();
+    }
+
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      const hours = Math.floor(remaining / 3600);
+      const minutes = Math.floor((remaining % 3600) / 60);
+      const seconds = remaining % 60;
+      countdown.textContent = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+      if (remaining === 0) {
+        setVotingClosed();
+        if (timerInterval !== null) window.clearInterval(timerInterval);
+      }
+    }
+
+    function showPreviousVote() {
+      const savedVote = readStorage(STORAGE_KEYS.vote, null);
+      if (!savedVote) return false;
+      const athlete = athletes.find(({ id }) => id === savedVote);
+      if (athlete) {
+        const input = document.querySelector(`#vote-${athlete.id}`);
+        if (input) input.checked = true;
+        message.textContent = `Bạn đã bình chọn cho ${athlete.name}. Mỗi trình duyệt chỉ được gửi một phiếu.`;
+      } else {
+        message.textContent = "Trình duyệt này đã ghi nhận một lượt bình chọn.";
+      }
+      message.classList.add("is-success");
+      submitButton.disabled = true;
+      optionsContainer.querySelectorAll("input").forEach((input) => { input.disabled = true; });
+      return true;
+    }
+
+    voteForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      message.classList.remove("is-error", "is-success");
+
+      if (Date.now() >= deadline) {
+        setVotingClosed();
+        return;
+      }
+      if (readStorage(STORAGE_KEYS.vote, null) !== null) {
+        message.textContent = "Trình duyệt này đã bình chọn rồi.";
+        message.classList.add("is-error");
+        showPreviousVote();
+        return;
+      }
+      const selected = voteForm.querySelector('input[name="athlete"]:checked');
+      if (!selected) {
+        message.textContent = "Hãy chọn một vận động viên trước khi gửi bình chọn.";
+        message.classList.add("is-error");
+        return;
+      }
+
+      const counts = getVoteCounts();
+      counts[selected.value] += 1;
+      if (!writeStorage(STORAGE_KEYS.votes, counts)) {
+        message.textContent = "Không lưu được bình chọn. Hãy kiểm tra cài đặt lưu trữ của trình duyệt.";
+        message.classList.add("is-error");
+        return;
+      }
+      if (!writeStorage(STORAGE_KEYS.vote, selected.value)) {
+        counts[selected.value] -= 1;
+        writeStorage(STORAGE_KEYS.votes, counts);
+        message.textContent = "Không lưu được trạng thái bình chọn. Hãy thử lại.";
+        message.classList.add("is-error");
+        return;
+      }
+
+      const athlete = athletes.find(({ id }) => id === selected.value);
+      message.textContent = `Đã ghi nhận bình chọn cho ${athlete.name}. Cảm ơn bạn!`;
+      message.classList.add("is-success");
+      submitButton.disabled = true;
+      optionsContainer.querySelectorAll("input").forEach((input) => { input.disabled = true; });
+      renderResults();
+    });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Mở menu" : "Đóng menu");
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Mở menu");
+      }
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEYS.votes || event.key === STORAGE_KEYS.vote) {
+        renderResults();
+        if (event.key === STORAGE_KEYS.vote) showPreviousVote();
+      }
+      if (event.key === STORAGE_KEYS.deadline && event.newValue !== null) {
+        window.location.reload();
+      }
+    });
+
+    renderAthleteCards();
+    renderVoteOptions();
+    showPreviousVote();
+    renderResults();
+    updateCountdown();
+    if (Date.now() < deadline) timerInterval = window.setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
